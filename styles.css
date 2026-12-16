@@ -69,3 +69,183 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 .checkout-button{opacity:1;cursor:pointer}
 .checkout-button:disabled{opacity:.55;cursor:not-allowed}
+
+/* Make touch controls and checkout comfortable on phones. */
+@media (pointer: coarse) {
+  .button,
+  .bag-toggle,
+  .menu-toggle,
+  .cart-close,
+  .checkout-close,
+  .quantity-controls button,
+  .policy-contents a {
+    min-height: 44px;
+  }
+
+  .menu-toggle,
+  .quantity-controls button {
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .header-actions {
+    min-height: 44px;
+  }
+
+  .bag-toggle,
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .cart-dialog {
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
+  }
+
+  .checkout-dialog,
+  .confirmation-dialog {
+    max-height: 90vh;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
+  }
+
+  .checkout-form input,
+  .checkout-form select,
+  .checkout-form textarea,
+  .size-picker select,
+  .bulk-quantity input,
+  .admin-login input,
+  .admin-action-form input,
+  .admin-action-form textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .checkout-form textarea,
+  .admin-action-form textarea {
+    min-height: 88px;
+  }
+
+  .faq-list summary {
+    min-height: 48px;
+  }
+
+  .admin-order,
+  .admin-customer,
+  .admin-items,
+  .shipping-rate-detail {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-image {
+    aspect-ratio: 1.7 / 1;
+  }
+
+  .product-info {
+    min-width: 0;
+    padding: 1rem 1.1rem 1.2rem;
+    gap: .65rem;
+  }
+
+  .product-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .product-info p {
+    font-size: .9rem;
+  }
+
+  .product-info .add-button {
+    width: 100%;
+    min-height: 48px;
+    font-size: .9rem;
+  }
+
+  .product-info .product-details-link {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .cart-dialog {
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .cart-row {
+    gap: .5rem;
+  }
+
+  .cart-row h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .quantity-controls {
+    gap: .3rem;
+    flex-shrink: 0;
+  }
+
+  .quantity-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .quantity-controls span {
+    min-width: 1.5rem;
+  }
+
+  .checkout-dialog,
+  .confirmation-dialog {
+    width: calc(100vw - 1rem);
+    padding: 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .checkout-head h2,
+  .confirmation-dialog h2 {
+    font-size: 1.75rem;
+  }
+
+  .shipping-rate-option {
+    padding: .7rem;
+  }
+
+  .policy-contents a {
+    padding: .55rem .75rem;
+  }
+
+  .admin-content {
+    padding-top: 2.25rem;
+  }
+
+  .admin-login {
+    padding: 1rem;
+  }
+
+  .admin-toolbar {
+    align-items: stretch;
+  }
+
+  .admin-toolbar > button {
+    min-height: 44px;
+  }
+}

@@ -61,7 +61,7 @@ function ProductCard({ productId, product, sizeLabels, imageClass }) {
         <p className="product-description">{product.description}</p>
         <label className="size-picker">
           Choose a size
-          <select value={size} onChange={(event) => setSize(event.target.value)} aria-label={`Choose ${product.title} size`}>
+          <select className="variant-select" value={size} onChange={(event) => setSize(event.target.value)} aria-label={`Choose ${product.title} size`}>
             {Object.entries(sizeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
