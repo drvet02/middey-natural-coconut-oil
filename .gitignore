@@ -1,0 +1,22 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+
+# Vercel project metadata
+/.vercel/
+
+# Local environment files. Keep the example template in source control.
+.env*
+!.env.example
+
+# Package manager and debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
