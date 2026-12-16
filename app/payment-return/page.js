@@ -1,7 +1,7 @@
 import PaymentCheck from './payment-check';
 
 export const metadata = {
-  title: 'Checking payment — MIDDEY',
+  title: 'Payment confirmation — MIDDEY',
   robots: { index: false, follow: false },
 };
 

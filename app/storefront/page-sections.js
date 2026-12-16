@@ -6,8 +6,8 @@ export function Hero() {
       <div className="hero-copy">
         <p className="eyebrow">MIDDEY Natural Coconut Oil</p>
         <h1 id="hero-title">The goodness<br />of coconut</h1>
-        <p className="hero-description">Explore cold-pressed and hot-pressed coconut oil for your home, business, and everyday needs.</p>
-        <a className="button" href="#shop">Explore our oils <span aria-hidden="true">↗</span></a>
+        <p className="hero-description">Choose cold-pressed or hot-pressed coconut oil in sizes for home, business, and bulk orders.</p>
+        <a className="button" href="#shop">Shop coconut oil <span aria-hidden="true">↗</span></a>
       </div>
       <div className="hero-image" role="img" aria-label="A glass jar of coconut oil beside fresh coconut" />
       <span className="hero-note">From coconut to home</span>
@@ -21,11 +21,10 @@ export function StorySection() {
       <div className="story-image" role="img" aria-label="Fresh coconut on a warm natural surface" />
       <div className="story-copy">
         <p className="eyebrow">Our story</p>
-        <h2 id="story-title">Natural goodness,<br />inspired by nature</h2>
+        <h2 id="story-title">Coconut oil for<br />everyday needs</h2>
         <span className="heading-mark heading-mark-left" aria-hidden="true" />
-        <p>Welcome to MIDDEY Natural Coconut Oil, a Nigerian coconut oil brand dedicated to providing quality coconut oil through traditional and modern extraction approaches.</p>
-        <p>We offer cold-pressed and hot-pressed coconut oil, giving customers options to suit their preferences and needs. Our focus is on natural coconut oil, dependable service, and a satisfying shopping experience.</p>
-        <p>Whether you’re buying for yourself, your household, your business, or in larger quantities, we’re committed to making quality coconut oil accessible. Our promise is simple: natural products, quality service, and customer satisfaction.</p>
+        <p>MIDDEY is a Nigerian brand offering cold-pressed and hot-pressed coconut oil for homes, businesses, and bulk buyers.</p>
+        <p>Choose from sizes ranging from 500 ml to 100 litres, with larger orders priced per litre. We aim to make ordering straightforward, with product prices shown upfront and available delivery options displayed before payment.</p>
       </div>
     </section>
   );
@@ -33,25 +32,25 @@ export function StorySection() {
 
 const frequentlyAskedQuestions = [
   {
-    question: 'What is the difference between cold-pressed and hot-pressed oil?',
-    answer: 'Cold-pressed oil is extracted without direct heat during pressing. Hot-pressed oil uses heat during extraction.',
+    question: 'How do cold-pressed and hot-pressed oils differ?',
+    answer: 'They use different pressing methods. For details about MIDDEY’s production process, please contact us before ordering.',
   },
   {
-    question: 'What sizes are available?',
-    answer: 'We offer sizes from 500 ml through 100 litres, as well as larger bulk quantities priced per litre.',
+    question: 'What sizes do you offer?',
+    answer: 'Choose from 500 ml, 1, 5, 10, 25, 50, and 100 litres. Orders above 100 litres are priced per litre.',
   },
   {
-    question: 'Do you deliver across Nigeria?',
-    answer: 'Enter your address at checkout to see the delivery services and prices available for that route. A rate may not be available for every destination or parcel size.',
+    question: 'Can you deliver to my area?',
+    answer: 'Enter your address at checkout to see available courier services and prices. Availability may vary by destination and parcel size.',
   },
   {
     question: 'How do I place an order?',
-    answer: 'Choose your oil and size, enter delivery details, select an available delivery option, and pay securely with Paystack. We confirm the order after payment is verified.',
+    answer: 'Choose your oil and size, enter your delivery details, select an available courier option, and pay securely with Paystack. Your order is confirmed once payment is verified.',
     showSupportEmail: true,
   },
   {
     question: 'What if an order arrives damaged or incorrect?',
-    answer: 'Email us promptly with your order details and clear photos of the product and packaging so we can review it.',
+    answer: 'Email us promptly with your order number, a description of the issue, and clear photos of the product and packaging so we can review it.',
   },
 ];
 
@@ -59,8 +58,8 @@ export function FaqSection() {
   return (
     <section className="faq-section section-wrap" id="faq" aria-labelledby="faq-title">
       <div className="faq-intro">
-        <p className="eyebrow">A few things you might wonder</p>
-        <h2 id="faq-title">Good to know</h2>
+        <p className="eyebrow">Need a hand?</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
       </div>
       <div className="faq-list">
         {frequentlyAskedQuestions.map(({ question, answer, showSupportEmail }) => (
@@ -80,9 +79,9 @@ export function ContactSection() {
       <div className="contact-inner">
         <p className="eyebrow">We’re happy to help</p>
         <h2 id="contact-title">Questions?</h2>
-        <p>Product, delivery, or storage questions? We’d love to hear from you.</p>
-        <a className="button button-light" href="mailto:avosegamumausi@gmail.com">avosegamumausi@gmail.com <span aria-hidden="true">↗</span></a>
-        <p className="contact-note">Official MIDDEY business email</p>
+        <p>Questions about a product, order, or delivery? Email our team and we’ll be happy to help.</p>
+        <a className="button button-light" href="mailto:avosegamumausi@gmail.com">Email MIDDEY <span aria-hidden="true">↗</span></a>
+        <p className="contact-note">avosegamumausi@gmail.com</p>
       </div>
     </section>
   );
@@ -92,7 +91,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <a className="footer-wordmark" href="#top">MIDDEY</a>
-      <p>Natural coconut oil.</p>
+      <p>Cold-pressed and hot-pressed coconut oil.</p>
       <nav aria-label="Footer navigation">
         <Link href="/policies#delivery">Delivery</Link>
         <Link href="/policies#returns">Returns &amp; refunds</Link>
@@ -100,7 +99,7 @@ export function Footer() {
         <Link href="/policies#terms">Terms</Link>
         <a href="#contact">Contact</a>
       </nav>
-      <small>© {new Date().getFullYear()} MIDDEY. A work in progress.</small>
+      <small>© {new Date().getFullYear()} MIDDEY Natural Coconut Oil.</small>
     </footer>
   );
 }

@@ -51,8 +51,8 @@ function QuoteForm({ order, callAdmin, reloadOrders }) {
         deliveryFee: Number(deliveryFee),
       });
       setMessage(result.emailSent
-        ? 'Quote and payment link emailed to the customer.'
-        : 'Payment link created. Email could not be sent; open it below and contact the customer.');
+        ? 'Quote and payment link sent to the customer.'
+        : 'Payment link created, but the email could not be sent. Open the link below and contact the customer.');
       setPaymentUrl(safePaystackUrl(result.paymentUrl));
       await reloadOrders(false);
     } catch (error) {
@@ -92,7 +92,7 @@ function StatusForm({ order, callAdmin, reloadOrders }) {
     setMessage('Updating order…');
     try {
       const result = await callAdmin({ action: 'status', orderId: order.id, status: nextStatus, trackingDetails });
-      setMessage(result.emailSent ? 'Order updated and customer emailed.' : 'Order updated, but the email could not be sent.');
+      setMessage(result.emailSent ? 'Order updated and email sent to the customer.' : 'Order updated, but the email could not be sent.');
       await reloadOrders(false);
     } catch (error) {
       setMessage(error.message);
@@ -213,7 +213,7 @@ export default function OrderDesk() {
   const [tokenInput, setTokenInput] = useState('');
   const [connected, setConnected] = useState(false);
   const [orders, setOrders] = useState([]);
-  const [status, setStatus] = useState('Connect using the ADMIN_TOKEN configured for this deployment.');
+  const [status, setStatus] = useState('Enter your administrator access token to view and manage orders.');
   const [loading, setLoading] = useState(false);
   const callAdmin = useCallback((payload) => requestAdmin(tokenRef.current, payload), []);
 
@@ -226,7 +226,9 @@ export default function OrderDesk() {
       const result = await requestAdmin(token, { action: 'list' });
       const nextOrders = Array.isArray(result.orders) ? result.orders : [];
       setOrders(nextOrders);
-      setStatus(`${nextOrders.length} most recent order${nextOrders.length === 1 ? '' : 's'}.`);
+      setStatus(nextOrders.length === 0
+        ? 'No orders to show.'
+        : `Showing the ${nextOrders.length} most recent order${nextOrders.length === 1 ? '' : 's'}.`);
     } catch (error) {
       setStatus(error.message);
     } finally {
@@ -258,10 +260,10 @@ export default function OrderDesk() {
       <main className="admin-content">
         <p className="eyebrow">MIDDEY · Private operations</p>
         <h1>Order desk</h1>
-        <p className="admin-intro">Review paid orders, track courier bookings, retry a failed booking, and update dispatch status. Older manual quote requests remain visible for reference.</p>
+        <p className="admin-intro">Review orders, track courier bookings, retry failed bookings, and update dispatch status. Older quote requests are also listed.</p>
         <form className="admin-login" onSubmit={connect}>
-          <label>Admin access token<input type="password" name="token" autoComplete="current-password" required minLength={32} value={tokenInput} onChange={(event) => setTokenInput(event.target.value)} /></label>
-          <button className="button" type="submit" disabled={loading}>Connect securely</button>
+          <label>Administrator access token<input type="password" name="token" autoComplete="current-password" required minLength={32} value={tokenInput} onChange={(event) => setTokenInput(event.target.value)} /></label>
+          <button className="button" type="submit" disabled={loading}>Access order desk</button>
         </form>
         <div className="admin-toolbar">
           <p role="status" aria-live="polite">{status}</p>

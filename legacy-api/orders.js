@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
 
   const requiredSettings = ['SITE_URL', 'SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'PAYSTACK_SECRET_KEY', 'PAYSTACK_WEBHOOK_SECRET', 'SHIPBUBBLE_API_KEY', 'SHIPBUBBLE_SENDER_ADDRESS_CODE'];
   if (requiredSettings.some((name) => !process.env[name])) return sendJson(res, 503, { error: 'Checkout is still being set up. Please try again later.' });
-  if (!isAllowedRequestOrigin(req)) return sendJson(res, 403, { error: 'Order request origin is not allowed.' });
+  if (!isAllowedRequestOrigin(req)) return sendJson(res, 403, { error: 'We couldn’t verify this order request. Refresh checkout and try again.' });
   const siteUrl = siteUrlForRequest(req);
   if (!siteUrl) return sendJson(res, 503, { error: 'The site URL is not configured.' });
   if (clean(body.website, 200)) return sendJson(res, 400, { error: 'Unable to process this request.' });

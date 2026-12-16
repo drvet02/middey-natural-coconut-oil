@@ -28,8 +28,8 @@ module.exports = async function handler(req, res) {
   catch { return sendJson(res, 400, { error: 'Invalid delivery request.' }); }
 
   const requiredSettings = ['SITE_URL', 'SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'SHIPBUBBLE_API_KEY', 'SHIPBUBBLE_SENDER_ADDRESS_CODE'];
-  if (requiredSettings.some((name) => !process.env[name])) return sendJson(res, 503, { error: 'Live delivery rates are still being set up.' });
-  if (!isAllowedRequestOrigin(req)) return sendJson(res, 403, { error: 'Delivery request origin is not allowed.' });
+  if (requiredSettings.some((name) => !process.env[name])) return sendJson(res, 503, { error: 'Delivery options are temporarily unavailable. Please try again shortly.' });
+  if (!isAllowedRequestOrigin(req)) return sendJson(res, 403, { error: 'We couldn’t verify this delivery request. Refresh checkout and try again.' });
   if (clean(body.website, 200)) return sendJson(res, 400, { error: 'Unable to process this request.' });
 
   const customer = validCustomer(body.customer);
@@ -127,6 +127,6 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     console.error('Delivery rate request failed', error);
-    return sendJson(res, 503, { error: error.message || 'We could not get delivery prices right now. Please try again shortly.' });
+    return sendJson(res, 503, { error: 'We couldn’t retrieve delivery options right now. Please try again shortly or contact MIDDEY for help.' });
   }
 };

@@ -22,12 +22,12 @@ export default function ConfirmationDialog() {
       aria-labelledby="confirmation-title"
       onClose={() => setConfirmation(null)}
     >
-      <p className="eyebrow">Payment started</p>
-      <h2 id="confirmation-title">Opening secure checkout</h2>
+      <p className="eyebrow">MIDDEY · Checkout</p>
+      <h2 id="confirmation-title">Complete your payment</h2>
       <p>Your order reference is <strong>{confirmation?.orderNumber}</strong>.</p>
-      <p className="preview-callout">Your order is saved. You are being redirected to Paystack to complete payment.</p>
+      <p className="preview-callout">We’ve saved your order. Continue to Paystack to complete payment and confirm it.</p>
       {confirmation?.paymentUrl && <a className="button" href={confirmation.paymentUrl}>Continue to Paystack</a>}
-      <button className="cart-continue confirmation-back" type="button" onClick={() => setConfirmation(null)}>Back to the shop</button>
+      <button className="cart-continue confirmation-back" type="button" onClick={() => setConfirmation(null)}>Return to the shop</button>
     </dialog>
   );
 }

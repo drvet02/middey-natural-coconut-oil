@@ -15,7 +15,7 @@ function authorized(req) {
 
 module.exports = async function handler(req, res) {
   if (!onlyMethod(req, res, 'POST')) return;
-  if (!authorized(req)) return sendJson(res, 401, { error: 'Admin access denied.' });
+  if (!authorized(req)) return sendJson(res, 401, { error: 'We couldn’t verify that access token. Check it and try again.' });
   let body;
   try { body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); }
   catch { return sendJson(res, 400, { error: 'Invalid admin request.' }); }

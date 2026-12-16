@@ -67,7 +67,7 @@ function ProductCard({ productId, product, sizeLabels, imageClass }) {
         </label>
         {isBulk && (
           <label className="bulk-quantity">
-            Enter litres (101–10,000)
+            Quantity in litres (101–10,000)
             <input
               ref={bulkInputRef}
               type="number"
@@ -112,17 +112,15 @@ export default function ProductGrid() {
   return (
     <section className="shop-section section-wrap" id="shop" aria-labelledby="shop-title">
       <div className="section-heading">
-        <p className="eyebrow">Two ways to enjoy coconut oil</p>
-        <h2 id="shop-title">Explore our oils</h2>
+        <p className="eyebrow">Choose your coconut oil</p>
+        <h2 id="shop-title">Shop coconut oil</h2>
         <span className="heading-mark" aria-hidden="true" />
       </div>
       <div className="product-grid">
         <ProductCard productId="cold" product={products.cold} sizeLabels={sizeLabels} imageClass="product-image-one" />
         <ProductCard productId="hot" product={products.hot} sizeLabels={sizeLabels} imageClass="product-image-two" />
       </div>
-      <p className="preview-note">
-        Prices are provisional and can be updated. Large orders use provisional per-litre pricing. Package weights and dimensions are estimates until confirmed against MIDDEY’s actual containers. Please confirm the extraction descriptions before publishing.
-      </p>
+      <p className="preview-note">All prices are in Nigerian naira. Orders above 100 litres are priced per litre. Delivery options and fees are shown at checkout before payment.</p>
     </section>
   );
 }

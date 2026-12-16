@@ -110,7 +110,7 @@ export default function CheckoutDialog() {
   async function calculateRates() {
     if (!formRef.current?.reportValidity()) return;
     if (cartItems.length === 0) {
-      setStatus('Your basket is empty. Add an item before checkout.');
+      setStatus('Your bag is empty. Add an item before checkout.');
       return;
     }
 
@@ -121,7 +121,7 @@ export default function CheckoutDialog() {
     setSelectedRate(null);
     setRates([]);
     setCheckingRates(true);
-    setStatus('Checking available couriers and live delivery prices…');
+    setStatus('Checking live delivery options…');
 
     try {
       const response = await fetch('/api/shipping-rates', {
@@ -143,11 +143,11 @@ export default function CheckoutDialog() {
 
       setActiveQuote({ quoteId: result.quoteId, requestId: quoteRequestId, signature: signatureAtRequest });
       setRates(result.rates);
-      setStatus(`Delivery to ${result.matchedAddress}. Select an option to see your full total.`);
+      setStatus(`Delivery options for ${result.matchedAddress} are ready. Select one to review your total.`);
     } catch (error) {
       if (sequence === requestSequence.current) {
         setStatus(error instanceof TypeError
-          ? 'Live delivery rates are not connected yet. Please try again later or email avosegamumausi@gmail.com.'
+          ? 'We couldn’t connect to the delivery service. Please try again shortly or email avosegamumausi@gmail.com.'
           : error.message);
       }
     } finally {
@@ -159,12 +159,12 @@ export default function CheckoutDialog() {
     event.preventDefault();
     if (!activeQuote || !selectedRate || activeQuote.signature !== signature) {
       invalidateRates();
-      setStatus('Your address or basket changed. Recheck delivery options before paying.');
+      setStatus('Your address or bag has changed. Recheck delivery options to see the latest total.');
       return;
     }
 
     setSubmitting(true);
-    setStatus('Preparing your secure Paystack checkout…');
+    setStatus('Connecting to Paystack…');
     try {
       const response = await fetch('/api/orders', {
         method: 'POST',
@@ -193,7 +193,7 @@ export default function CheckoutDialog() {
       setConfirmation({ orderNumber: result.orderNumber, paymentUrl: paymentUrl.href });
     } catch (error) {
       setStatus(error instanceof TypeError
-        ? 'The order service is not connected yet. Please try again later or email avosegamumausi@gmail.com.'
+        ? 'We couldn’t connect to the payment service. Your order has not been paid. Please try again shortly or email avosegamumausi@gmail.com.'
         : error.message);
     } finally {
       setSubmitting(false);
@@ -222,7 +222,7 @@ export default function CheckoutDialog() {
         <div><p className="eyebrow">Secure checkout</p><h2 id="checkout-title">Delivery details</h2></div>
         <button className="dialog-close checkout-close" type="button" aria-label="Close checkout" disabled={submitting} onClick={dismissCheckout}>×</button>
       </div>
-      <p className="preview-callout">Choose a delivery option priced for your address, then pay securely with Paystack. Delivery options depend on the address and parcel details.</p>
+      <p className="preview-callout">Enter your delivery details to see available courier options and fees. You’ll see the full total before paying with Paystack.</p>
       <div className="checkout-order">{orderDescription}</div>
       <form ref={formRef} className="checkout-form" onSubmit={startPayment}>
         <fieldset className="checkout-fields" disabled={submitting}>
@@ -277,7 +277,7 @@ export default function CheckoutDialog() {
           </section>
         )}
 
-        <p className="privacy-note">We’ll use these details to process your request and arrange delivery. See our <Link href="/policies#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.</p>
+        <p className="privacy-note">We use these details to process your order and arrange delivery. Read our <Link href="/policies#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.</p>
         <p className="checkout-status" role="status" aria-live="polite">{status}</p>
         <button className="button checkout-submit" type="submit" disabled={!canPay}>
           {selectedRate ? `Pay ${formatMoney(total)} with Paystack` : 'Pay securely with Paystack'}

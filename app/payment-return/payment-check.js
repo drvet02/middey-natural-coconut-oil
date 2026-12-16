@@ -17,7 +17,7 @@ function safePaystackUrl(value) {
 
 export default function PaymentCheck() {
   const [reference, setReference] = useState(null);
-  const [message, setMessage] = useState('We’re confirming the payment with Paystack. Please keep this page open.');
+  const [message, setMessage] = useState('We’re checking your payment with Paystack. This may take a moment.');
   const [orderNumber, setOrderNumber] = useState('');
   const [paymentUrl, setPaymentUrl] = useState(null);
   const [paid, setPaid] = useState(false);
@@ -31,14 +31,14 @@ export default function PaymentCheck() {
 
   async function checkPayment(referenceToCheck = reference) {
     if (!referenceToCheck) {
-      setMessage('Payment reference is missing. If you completed payment, contact MIDDEY with your order reference.');
+      setMessage('We couldn’t find a payment reference. If you completed payment, contact MIDDEY and include your order reference.');
       return;
     }
 
     setChecking(true);
     setPaid(false);
     setPaymentUrl(null);
-    setMessage('Checking with Paystack…');
+    setMessage('Checking your payment with Paystack…');
     try {
       const response = await fetch(`/api/payment-status?reference=${encodeURIComponent(referenceToCheck)}`, { cache: 'no-store' });
       const result = await response.json().catch(() => ({}));
@@ -46,13 +46,13 @@ export default function PaymentCheck() {
       setOrderNumber(result.orderNumber || '');
       if (result.paid) {
         setPaid(true);
-        setMessage('Payment confirmed. Your order is being prepared. Check your inbox for the receipt; contact MIDDEY if it does not arrive.');
+        setMessage('Payment confirmed. We’re preparing your order. A receipt will be sent to your email. Contact MIDDEY if it doesn’t arrive.');
       } else {
-        setMessage('Paystack has not confirmed payment yet. You can return to secure checkout or check again shortly; avoid starting a second payment.');
+        setMessage('Paystack hasn’t confirmed your payment yet. You can return to checkout or check again shortly. Please don’t start a second payment.');
         setPaymentUrl(safePaystackUrl(result.paymentUrl));
       }
     } catch (error) {
-      setMessage(error.message || 'Payment status could not be checked.');
+      setMessage(error.message || 'We couldn’t check your payment. Please try again shortly.');
     } finally {
       setChecking(false);
     }
@@ -61,7 +61,7 @@ export default function PaymentCheck() {
   useEffect(() => {
     if (reference === null) return;
     if (!reference) {
-      setMessage('Payment reference is missing. If you completed payment, contact MIDDEY with your order reference.');
+      setMessage('We couldn’t find a payment reference. If you completed payment, contact MIDDEY and include your order reference.');
       return;
     }
     if (initialCheckStarted.current) return;
@@ -78,10 +78,10 @@ export default function PaymentCheck() {
       </header>
       <main className="payment-result">
         <p className="eyebrow">MIDDEY · Secure checkout</p>
-        <h1>Checking your payment</h1>
+        <h1>Confirming your payment</h1>
         <p role="status" aria-live="polite">{message}</p>
         {orderNumber && <p className="payment-order">Order {orderNumber}</p>}
-        {!paid && paymentUrl && <a className="button" href={paymentUrl}>Return to secure payment</a>}
+        {!paid && paymentUrl && <a className="button" href={paymentUrl}>Continue to secure payment</a>}
         {reference && !paid && <button className="button" id="payment-retry" type="button" onClick={() => checkPayment()} disabled={checking}>{checking ? 'Checking…' : 'Check again'}</button>}
         <Link className="text-link" href="/">Return to the store</Link>
       </main>

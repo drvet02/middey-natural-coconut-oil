@@ -33,7 +33,7 @@ export default function CartDialog() {
       </div>
       <div className="cart-items" aria-live="polite">
         {cartItems.length === 0 ? (
-          <p className="cart-empty">Your bag is empty for now.</p>
+          <p className="cart-empty">Your bag is empty. Add an item to get started.</p>
         ) : cartItems.map(({ key, productId, product, size, quantity }) => {
           const isBulk = size === 'bulk';
           const unitPrice = isBulk ? product.bulkPricePerLitre : product.prices[size];
@@ -69,7 +69,7 @@ export default function CartDialog() {
       </div>
       <div className="cart-foot">
         <div className="cart-subtotal"><span>Product subtotal</span><strong>{formatMoney(subtotal)}</strong></div>
-        <p>Live delivery options and fees will be calculated for your address at checkout.</p>
+        <p>Enter your address at checkout to see available delivery options and fees. Your full total is shown before payment.</p>
         <button className="button checkout-button" type="button" disabled={itemCount === 0} onClick={openCheckout}>Continue to checkout</button>
         <button className="cart-continue" type="button" onClick={() => setCartOpen(false)}>Continue browsing</button>
       </div>
